@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منتجات — montjat</title>
+  <style>
+    :root {
+      --bg: #f0f7ff;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --border: #dbeafe;
+      --accent: #f59e0b;
+      --shadow: 0 4px 14px rgba(14, 165, 233, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --primary: #38bdf8;
+      --primary-dark: #0ea5e9;
+      --border: #334155;
+      --accent: #fbbf24;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.3px;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .policy-title {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px 12px 42px;
+      font-size: 15px;
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+
+    .clear-btn {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      text-align: start;
+      transition: transform 0.15s;
+    }
+
+    .cat-card:active {
+      transform: scale(0.98);
+    }
+
+    .cat-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .cat-num {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      color: #0284c7;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .drawer-backdrop,
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open,
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(320px, 85vw);
+      height: 100%;
+      background: var(--surface);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+
+    .modal {
+      width: min(520px, 100%);
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .video-box {
+      background: #020617;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .menu-item {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <button class="btn" id="menuBtn" type="button">القائمة</button>
+      <div class="brand">montjat</div>
+      <button class="btn" id="themeBtn" type="button">المظهر</button>
+    </header>
+
+    <section class="policy-card">
+      <span class="policy-title">سياسة الدفع:</span> 2$ لكل إعلان فيديو (50 ثانية - دقيقتان). يُشترط تأكيد الدفع في المحفظة قبل النشر، ويُفضّل تجميع الدفعات (حد أدنى 10-20$).
+    </section>
+
+    <div class="search-wrap">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="ابحث في الأقسام (مثال: Electronics أو Clothing)..."
+        autocomplete="off"
+      />
+      <button id="clearBtn" class="clear-btn" type="button" aria-label="مسح">×</button>
+    </div>
+
+    <h2 class="section-heading" id="sectionHeading">الأقسام (19)</h2>
+    <div class="grid" id="categoriesGrid"></div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <strong>القائمة</strong>
+        <button class="btn" id="closeDrawerBtn" type="button">إغلاق</button>
+      </div>
+      <button class="menu-item" type="button" onclick="resetSearchAndClose()">جميع الأقسام (19)</button>
+      <button class="menu-item" type="button" onclick="openPreview('سياسة الإعلانات', 'مدة الفيديو: 50 ثانية إلى دقيقتين • السعر: 2$')">سياسة الإعلانات</button>
+      <button class="menu-item" type="button" onclick="openPreview('التواصل مع الإدارة', 'البريد أو واتساب الرسمي لإدارة تطبيق montjat')">التواصل مع الإدارة</button>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <strong id="modalTitle">معاينة</strong>
+        <button class="btn" id="closeModalBtn" type="button">إغلاق</button>
+      </div>
+      <div class="video-box">
+        <div id="modalSubtitle" style="font-weight: 700; margin-bottom: 8px;"></div>
+        <div style="color: #94a3b8; font-size: 14px;">معاينة فيديو تجريبية (50 ثانية - دقيقتان)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const categories = [
+      "Clothing & Footwear",
+      "Electronics",
+      "Home Appliances",
+      "Food & Beverages",
+      "Building Materials",
+      "Furniture",
+      "Textiles",
+      "Packaging",
+      "Chemicals & Plastics",
+      "Machinery",
+      "Automotive Parts",
+      "Cosmetics & Care",
+      "Medical Supplies",
+      "Agriculture & Seeds",
+      "Jewelry & Watches",
+      "Sports & Outdoor",
+      "Toys & Baby",
+      "Office & Stationery",
+      "Energy & Solar"
+    ];
+
+    const grid = document.getElementById("categoriesGrid");
+    const heading = document.getElementById("sectionHeading");
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+
+    function renderCategories(query = "") {
+      const q = query.trim().toLowerCase();
+      const items = categories
+        .map((name, idx) => ({ name, num: idx + 1 }))
+        .filter((item) => {
+          if (!q) return true;
+          return item.name.toLowerCase().includes(q) || String(item.num) === q;
+        });
+
+      heading.textContent = q
+        ? `النتائج (${items.length} من ${categories.length})`
+        : `الأقسام (${categories.length})`;
+
+      clearBtn.style.display = q ? "block" : "none";
+
+      grid.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+                <button class="cat-card" type="button" onclick="openPreview('${item.name.replace(/'/g, "\\'")}', 'القسم رقم ${item.num} — إعلان فيديو 2$')">
+                  <span class="cat-name">${item.name}</span>
+                  <span class="cat-num">${item.num}</span>
+                </button>
+              `
+            )
+            .join("")
+        : `<div class="policy-card" style="grid-column: 1 / -1;">لا توجد أقسام مطابقة لبحثك.</div>`;
+    }
+
+    function openPreview(title, subtitle) {
+      drawerBackdrop.classList.remove("open");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSubtitle").textContent = subtitle;
+      modalBackdrop.classList.add("open");
+    }
+
+    function resetSearchAndClose() {
+      searchInput.value = "";
+      renderCategories("");
+      drawerBackdrop.classList.remove("open");
+    }
+
+    searchInput.addEventListener("input", (e) => renderCategories(e.target.value));
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderCategories("");
+      searchInput.focus();
+    });
+
+    document.getElementById("menuBtn").addEventListener("click", () => drawerBackdrop.classList.add("open"));
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+    drawerBackdrop.addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    });
+
+    renderCategories();
+  </script>
+</body>
+</html>
