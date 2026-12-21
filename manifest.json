@@ -1,0 +1,12 @@
+{
+  "name": "منتجات - montjat",
+  "short_name": "montjat",
+  "description": "منصة إعلانات المصانع والشركات والمنتجات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8f6ff",
+  "theme_color": "#0ea5e9"
+}
